@@ -94,7 +94,15 @@ impl<'a> Device<'a> {
             1..=3 => {
                 let start_size = first;
                 let end_size = second;
-                let count = (1 + (end_size - start_size)) >> (4 - format);
+                // A device table with `endSize < startSize` is malformed. Rejecting it here is
+                // also required for safety: `end_size - start_size` would underflow (a panic
+                // with overflow checks enabled), and the full `0..=u16::MAX` range would
+                // overflow `1 + (end_size - start_size)`.
+                if end_size < start_size {
+                    return None;
+                }
+                let count = (1 + u32::from(end_size - start_size)) >> (4 - format);
+                let count = u16::try_from(count).ok()?;
                 let delta_values = s.read_array16(count)?;
                 Some(Self::Hinting(HintingDevice {
                     start_size,

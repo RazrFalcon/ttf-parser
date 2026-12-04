@@ -11,6 +11,7 @@
 #[cfg(feature = "variable-fonts")]
 #[rustfmt::skip] mod fvar;
 #[rustfmt::skip] mod glyf;
+#[rustfmt::skip] mod gpos;
 #[cfg(feature = "variable-fonts")]
 #[rustfmt::skip] mod gvar;
 #[rustfmt::skip] mod head;

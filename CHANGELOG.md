@@ -64,6 +64,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Documented every field of `RawFaceTables`.
 
 ### Fixed
+- (`GPOS`) Reject a device table with `endSize` smaller than `startSize`.
+  The delta-value count subtracted the two without checking, which panicked when overflow
+  checks were enabled, and the full `0..=u16::MAX` size range overflowed the `1 +` term.
+  Thanks to [antontuzov](https://github.com/antontuzov).
 - (`CFF`) Bound the total number of subroutine invocations per glyph.
   `STACK_LIMIT` bounds nesting depth only, so work grew as fanout^depth:
   a 255-byte `CFF` table hung for over 30 seconds.
